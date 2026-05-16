@@ -1,0 +1,30 @@
+# Build
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+
+# Rider / VS Code
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Docker
+.sqlserver/
+
+# Secrets
+.env
+appsettings.Development.json

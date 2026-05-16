@@ -1,0 +1,38 @@
+services:
+  dev:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    container_name: blazor-login-dev
+    working_dir: /workspace
+
+    volumes:
+      - .:/workspace
+      - nuget-cache:/root/.nuget/packages
+
+    command: sleep infinity
+
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+      - "5173:5173"
+      - "8080:8080"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: blazor-login-sqlserver
+
+    profiles:
+      - mssql
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_strong_password123!"
+
+    ports:
+      - "1433:1433"
+
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  nuget-cache:
+  sqlserver-data:
