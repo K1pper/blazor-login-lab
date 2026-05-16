@@ -5,7 +5,7 @@ services:
     working_dir: /workspace
 
     volumes:
-      - .:/workspace
+      - .:/workspace:Z
       - nuget-cache:/root/.nuget/packages
 
     command: sleep infinity

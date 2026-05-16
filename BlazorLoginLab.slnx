@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Login.Api/Login.Api.csproj" />
+    <Project Path="src/Login.Application/Login.Application.csproj" />
+    <Project Path="src/Login.Blazor/Login.Blazor.csproj" />
+    <Project Path="src/Login.Domain/Login.Domain.csproj" />
+    <Project Path="src/Login.Infrastructure/Login.Infrastructure.csproj" />
+  </Folder>
+</Solution>
