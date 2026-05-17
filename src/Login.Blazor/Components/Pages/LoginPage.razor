@@ -28,11 +28,20 @@
     <div class="mb-3">
         <label>Password</label>
 
-        <InputText
-            type="password"
-            class="form-control"
-            @bind-Value="Model.Password" />
+        <div class="input-group">
+            <InputText
+                type="@PasswordInputType"
+                class="form-control"
+                @bind-Value="Model.Password" />
+
+            <button
+                class="btn btn-outline-secondary"
+            type="button"
+            @onclick="TogglePasswordVisibility">
+            @(ShowPassword ? "Hide" : "Show")
+        </button>
     </div>
+</div>
 
     <button
         class="btn btn-primary"
@@ -59,6 +68,15 @@
     private bool IsLoading;
 
     private string Message = "";
+
+    private bool ShowPassword;
+
+    private string PasswordInputType => ShowPassword ? "text" : "password";
+
+    private void TogglePasswordVisibility()
+    {
+        ShowPassword = !ShowPassword;
+    }
 
     private async Task HandleLogin()
     {
