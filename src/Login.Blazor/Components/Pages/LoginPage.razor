@@ -1,0 +1,84 @@
+@page "/login"
+@rendermode InteractiveServer
+
+@using Login.Blazor.Models
+@using Login.Blazor.Services
+
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
+
+<PageTitle>Login</PageTitle>
+
+<h1>Login</h1>
+
+<EditForm Model="Model" OnValidSubmit="HandleLogin">
+
+    <DataAnnotationsValidator />
+
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Email</label>
+
+        <InputText
+            class="form-control"
+            @bind-Value="Model.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+
+        <InputText
+            type="password"
+            class="form-control"
+            @bind-Value="Model.Password" />
+    </div>
+
+    <button
+        class="btn btn-primary"
+        type="submit"
+        disabled="@IsLoading">
+
+        @(IsLoading ? "Logging in..." : "Login")
+
+    </button>
+
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(Message))
+{
+    <div class="alert alert-info mt-3">
+        @Message
+    </div>
+}
+
+@code {
+
+    private LoginModel Model = new();
+
+    private bool IsLoading;
+
+    private string Message = "";
+
+    private async Task HandleLogin()
+    {
+        IsLoading = true;
+
+        Message = "";
+
+        var success = await AuthService.LoginAsync(
+            Model.Email,
+            Model.Password);
+
+        IsLoading = false;
+
+        if (success)
+        {
+            Navigation.NavigateTo("/home");
+            return;
+        }
+
+        Message = "Invalid credentials";
+    }
+
+}

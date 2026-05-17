@@ -1,10 +1,13 @@
 using Login.Blazor.Components;
+using Login.Blazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddScoped<IAuthService, FakeAuthService>();
 
 var app = builder.Build();
 

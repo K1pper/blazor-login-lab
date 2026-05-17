@@ -1,0 +1,25 @@
+@page "/test"
+@rendermode InteractiveServer
+
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Test</PageTitle>
+
+<h1>Login TEST 123</h1>
+
+<p>Current time when rendered: @DateTime.Now</p>
+
+<button class="btn btn-secondary" @onclick="IncrementCounter">
+    Click count: @ClickCount
+</button>
+
+<hr />
+
+@code {
+    private int ClickCount = 0;
+
+    private void IncrementCounter()
+    {
+        ClickCount++;
+    }
+}
