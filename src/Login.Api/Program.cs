@@ -1,3 +1,5 @@
+using Login.Api.Contracts.Auth;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -14,24 +16,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+app.MapPost("/api/auth/login", (LoginRequest request) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    if (request.Email == "test@test.com" &&
+        request.Password == "password")
+    {
+        return Results.Ok(new LoginResponse
+        {
+            AccessToken = "fake-access-token",
+            RefreshToken = "fake-refresh-token",
+            ExpiresAt = DateTimeOffset.UtcNow.AddMinutes(15)
+        });
+    }
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    return Results.Unauthorized();
+});
 
 app.Run();
 
