@@ -20,33 +20,22 @@
     <div class="mb-3">
         <label>Email</label>
 
-        <InputText
-            class="form-control"
-            @bind-Value="Model.Email" />
+        <InputText class="form-control" @bind-Value="Model.Email" />
     </div>
 
     <div class="mb-3">
         <label>Password</label>
 
         <div class="input-group">
-            <InputText
-                type="@PasswordInputType"
-                class="form-control"
-                @bind-Value="Model.Password" />
+            <InputText type="@PasswordInputType" class="form-control" @bind-Value="Model.Password" />
 
-            <button
-                class="btn btn-outline-secondary"
-            type="button"
-            @onclick="TogglePasswordVisibility">
-            @(ShowPassword ? "Hide" : "Show")
-        </button>
+            <button class="btn btn-outline-secondary" type="button" @onclick="TogglePasswordVisibility">
+                @(ShowPassword ? "Hide" : "Show")
+            </button>
+        </div>
     </div>
-</div>
 
-    <button
-        class="btn btn-primary"
-        type="submit"
-        disabled="@IsLoading">
+    <button class="btn btn-primary" type="submit" disabled="@IsLoading">
 
         @(IsLoading ? "Logging in..." : "Login")
 
